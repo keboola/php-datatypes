@@ -252,7 +252,7 @@ class Snowflake extends Common
      */
     public function isTypeWithComplexLength(): bool
     {
-        return in_array($this->getType(), self::TYPES_WITH_COMPLEX_LENGTH, true);
+        return in_array(strtoupper($this->getType()), self::TYPES_WITH_COMPLEX_LENGTH, true);
     }
 
     /**
