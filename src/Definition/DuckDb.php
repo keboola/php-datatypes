@@ -103,7 +103,10 @@ class DuckDb extends Common
         if ($diff !== []) {
             throw new InvalidOptionException(sprintf('Option "%s" not supported', reset($diff)));
         }
-        $this->validateLength($type, $options['length'] ?? null);
+        $length = $options['length'] ?? null;
+        $this->validateLength($type, $length);
+        // Common stores the length as a string; a JSON number from the request is accepted here.
+        $options['length'] = $length === null ? null : (string) $length;
 
         parent::__construct($type, $options);
     }
